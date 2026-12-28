@@ -71,7 +71,7 @@ canvas { display: block; }
   background: transparent;
 }
 
-#privacy-link {
+#privacy-link, .footer-link {
   pointer-events: all;
   font-family: 'Bebas Neue', sans-serif;
   font-size: 13px;
@@ -84,7 +84,7 @@ canvas { display: block; }
   display: inline-flex;
   align-items: center;
 }
-#privacy-link:hover { color: rgba(255,110,199,0.8); }
+#privacy-link:hover, .footer-link:hover { color: rgba(255,110,199,0.8); }
 .footer-copy { padding: 2px 8px; }
 
 /* ── Loading Screen ── */
