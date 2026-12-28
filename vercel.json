@@ -6,6 +6,11 @@
       "has": [{ "type": "host", "value": "charmfluent.com" }],
       "destination": "https://www.charmfluent.com/$1",
       "permanent": true
+    },
+    {
+      "source": "/pages/tooth-gemz.html",
+      "destination": "/pages/prices.html",
+      "permanent": true
     }
   ],
   "headers": [

@@ -15,7 +15,6 @@ Business website for **Charmfluent** — a custom tooth gems & grillz brand. Cli
 - Artist content showcase (photos, video, gallery)
 - Custom pink glowing cursor
 
-> **Note:** `pages/tooth-gemz.html` still exists in the codebase but is currently orphaned — nothing in the app links to it anymore (the tooth model's click now opens the external booking link instead), and its "Book" buttons are placeholder (`href="#"`).
 
 ## Stack
 
@@ -40,7 +39,6 @@ pages/
   camera.html           # Gallery page
   prices.html           # Pricing page
   about.html            # About / brand story page
-  tooth-gemz.html       # Tooth Gemz product page (currently orphaned, see Features)
 src/
   main.js               # Entry: loader → Three.js scene
   style.css             # Global styles
@@ -55,7 +53,6 @@ src/
     camera.js/css       # Gallery page logic & styles (filters + upload)
     prices.js/css       # Prices page logic & styles
     about.js/css        # About page logic & styles
-    tooth-gemz.js/css   # Tooth Gemz page logic & styles
   utils/
     loader.js           # Animated progress bar overlay
     cursor.js           # Custom cursor
@@ -69,4 +66,4 @@ src/
   og-image.png           # Shared Open Graph / Twitter card image
 ```
 
-> **Build note:** `vite.config.js` currently only lists `home`, `tooth-gemz`, and `camera` (plus the shell) as Rollup build inputs — `about.html` and `prices.html` aren't registered yet, so double-check they're included before shipping a production build.
+> **Build note:** `vite.config.js` currently only lists `home` and `camera` (plus the shell) as Rollup build inputs — `about.html` and `prices.html` aren't registered yet, so double-check they're included before shipping a production build.

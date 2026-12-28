@@ -1,28 +1,28 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
 import path from 'path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const read = (file) => readFileSync(path.join(ROOT, file), 'utf8');
 
 describe('Booking and search basics', () => {
-  it('every Book button leads to the booking page', () => {
-    const buttons = read('pages/tooth-gemz.html').match(/<a [^>]*tg-card-book[^>]*>/g);
-    expect(buttons.length).toBeGreaterThan(0);
-    for (const button of buttons) expect(button).toContain('href="https://venue.ink/@charmfluent"');
+  it('"Book here" opens the booking page', () => {
+    expect(read('src/scene/scene.js')).toMatch(/model: 'tooth' }\); window\.open\('https:\/\/venue\.ink\/@charmfluent'/);
   });
 
-  it('home links to the tooth gem page in plain HTML', () => {
-    expect(read('pages/home.html')).toContain('<a href="/pages/tooth-gemz.html"');
+  it('home links to the prices page in plain HTML', () => {
+    expect(read('pages/home.html')).toContain('<a href="/pages/prices.html"');
   });
 
   it('public pages name www.charmfluent.com as the main address', () => {
-    for (const page of ['index.html', 'pages/home.html', 'pages/tooth-gemz.html', 'pages/prices.html', 'pages/about.html', 'pages/camera.html']) {
+    for (const page of ['index.html', 'pages/home.html', 'pages/prices.html', 'pages/about.html', 'pages/camera.html']) {
       expect(read(page), page).toContain('rel="canonical" href="https://www.charmfluent.com/');
     }
   });
 
-  it('robots.txt allows the tooth gem page', () => {
-    expect(read('public/robots.txt')).not.toContain('tooth-gemz');
+  it('the sitemap lists only pages that exist', () => {
+    const paths = [...read('public/sitemap.xml').matchAll(/<loc>https:\/\/www\.charmfluent\.com\/(.*?)<\/loc>/g)].map((m) => m[1]);
+    expect(paths.length).toBeGreaterThan(0);
+    for (const p of paths) expect(existsSync(path.join(ROOT, p || 'index.html')), p).toBe(true);
   });
 });

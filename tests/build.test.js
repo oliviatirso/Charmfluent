@@ -17,7 +17,6 @@ describe('Production build', () => {
       'dist/pages/camera.html',
       'dist/pages/prices.html',
       'dist/pages/about.html',
-      'dist/pages/tooth-gemz.html',
       'dist/pages/404.html',
       'dist/pages/privacy.html',
       'dist/pages/terms.html',
