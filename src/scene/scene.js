@@ -531,7 +531,7 @@ gltfLoader.load('/assets/models/molar_tooth.glb', (gltf) => {
     raycaster.setFromCamera(mouse, camera);
     if (toothModel) {
       const hits = raycaster.intersectObject(toothModel, true);
-      if (hits.length > 0) { track('model_click', { model: 'tooth' }); window.open('https://venue.ink/@charmfluent', '_blank'); return; }
+      if (hits.length > 0) { track('model_click', { model: 'tooth' }); transitionTo('/pages/tooth-gemz.html'); return; }
     }
     if (instaModel) {
       const hits = raycaster.intersectObject(instaModel, true);

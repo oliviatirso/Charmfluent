@@ -1,5 +1,13 @@
 {
   "devCommand": "vite --port $PORT",
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "charmfluent.com" }],
+      "destination": "https://www.charmfluent.com/$1",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

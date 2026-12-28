@@ -3,6 +3,5 @@ Allow: /
 
 Disallow: /pages/privacy.html
 Disallow: /pages/terms.html
-Disallow: /pages/tooth-gemz.html
 
-Sitemap: https://charmfluent.com/sitemap.xml
+Sitemap: https://www.charmfluent.com/sitemap.xml

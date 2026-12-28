@@ -30,8 +30,7 @@ This is a Three.js interactive landing page for Charmfluent (custom tooth gems &
 
 **`src/scene/scene.js`** — core Three.js setup: renderer, camera, animation loop, mouse parallax tracking. Uses the halftone background (`halftoneBg.js`) as the animated background — `scene.background = null` and the halftone mesh draws at `renderOrder -1000`. Also handles:
 - Molar tooth GLB model (loaded via GLTFLoader, slow Y-axis rotation) plus a row of clickable icon GLB models — Instagram, TikTok, polaroid camera, kitty, dollar symbol — that fade in once all models finish loading
-- Raycaster click detection routes each model to a destination: tooth → external `https://venue.ink/@charmfluent`, Instagram model → external Instagram profile, TikTok model → external TikTok profile, polaroid camera model → `transitionTo('/pages/camera.html')`, kitty model → `transitionTo('/pages/about.html')`, dollar symbol model → `transitionTo('/pages/prices.html')`
-- **Note:** the tooth model no longer links to `/pages/tooth-gemz.html` (it opens the external venue.ink link instead). Nothing else in the app currently links to `pages/tooth-gemz.html` either — it's effectively orphaned; confirm with the project owner whether it's still needed
+- Raycaster click detection routes each model to a destination: tooth → `transitionTo('/pages/tooth-gemz.html')`, Instagram model → external Instagram profile, TikTok model → external TikTok profile, polaroid camera model → `transitionTo('/pages/camera.html')`, kitty model → `transitionTo('/pages/about.html')`, dollar symbol model → `transitionTo('/pages/prices.html')`
 - CSS custom cursor (pink glowing dot, tracks mousemove)
 - Chrome pink 3D text: "Charmfluent" title + "Custom Grillz & Tooth Charms" subtitle + icon labels
 - Sends `window.parent.postMessage('cf:ready', '*')` on the first animation frame (signals shell to reveal the page)
@@ -76,7 +75,7 @@ All sub-pages live in `pages/`. Back buttons navigate within the iframe to `/pag
 - `pages/about.html` — Brand story page with scroll-based interaction; reached via the kitty model on Home
   - `src/pages/about.js` — Uses **dual-renderer** pattern (same as camera.js). Title uses auto-fit scaling: after `computeBoundingBox`, if the text width exceeds 90% of visible world width it is scaled down uniformly and re-centred.
   - `src/pages/about.css` — page-specific styles
-- `pages/tooth-gemz.html` — Tooth Gemz product page. **Currently orphaned:** no in-app link points to it anymore (the tooth model click was repointed to an external URL) — still registered as a `vite.config.js` build input
+- `pages/tooth-gemz.html` — Tooth Gemz product page; reached via the tooth model on Home
   - `src/pages/tooth-gemz.js` — cursor + Three.js title setup
   - `src/pages/tooth-gemz.css` — page-specific styles
 - `pages/404.html` — Custom 404 error page
