@@ -30,7 +30,7 @@ This is a Three.js interactive landing page for Charmfluent (custom tooth gems &
 
 **`src/scene/scene.js`** — core Three.js setup: renderer, camera, animation loop, mouse parallax tracking. Uses the halftone background (`halftoneBg.js`) as the animated background — `scene.background = null` and the halftone mesh draws at `renderOrder -1000`. Also handles:
 - Molar tooth GLB model (loaded via GLTFLoader, slow Y-axis rotation) plus a row of clickable icon GLB models — Instagram, TikTok, polaroid camera, kitty, dollar symbol — that fade in once all models finish loading
-- Raycaster click detection routes each model to a destination: tooth ("Book here") → external booking page (`venue.ink/@charmfluent`), Instagram model → external Instagram profile, TikTok model → external TikTok profile, polaroid camera model → `transitionTo('/pages/camera.html')`, kitty model → `transitionTo('/pages/about.html')`, dollar symbol model → `transitionTo('/pages/prices.html')`
+- Raycaster click detection routes each model to a destination: tooth → external `https://venue.ink/@charmfluent` (opens in new tab), Instagram model → external Instagram profile, TikTok model → external TikTok profile, polaroid camera model → `transitionTo('/pages/camera.html')`, kitty model → `transitionTo('/pages/about.html')`, dollar symbol model → `transitionTo('/pages/prices.html')`
 - CSS custom cursor (pink glowing dot, tracks mousemove)
 - Chrome pink 3D text: "Charmfluent" title + "Custom Grillz & Tooth Charms" subtitle + icon labels
 - Sends `window.parent.postMessage('cf:ready', '*')` on the first animation frame (signals shell to reveal the page)
